@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="snow-container"></div>
+
+    <div class="screen" id="screen1">
+        <h1 class="title">For someone special</h1>
+        <div class="gift-box-container" onclick="nextScreen(1)">
+            <div class="speech-bubble">Tap me!</div>
+            <div class="gift-box">🎁</div>
+        </div>
+    </div>
+
+    <div class="screen hidden" id="screen2">
+        <div class="card-content">
+            <div class="snowman">⛄</div>
+            <h2>This Christmas,<br>something special for you</h2>
+            <button class="btn" onclick="nextScreen(2)">Open it</button>
+        </div>
+    </div>
+
+    <div class="screen hidden" id="screen3">
+        <h2 class="subtitle">Just for you</h2>
+        <p class="small-text">Hover to reveal the surprise...</p>
+
+        <div class="gallery">
+            <div class="photo-card">
+                <div class="cover">❤️</div>
+                <p>You</p>
+            </div>
+
+            <div class="photo-card">
+                <div class="cover">❤️</div>
+                <p>are</p>
+            </div>
+
+            <div class="photo-card">
+                <div class="cover">❤️</div>
+                <p>my</p>
+            </div>
+
+            <div class="photo-card">
+                <div class="cover">❤️</div>
+                <p>cutest</p>
+            </div>
+
+            <div class="photo-card">
+                <div class="cover">❓</div>
+                <div class="heart-box">🎁</div>
+                <p>gift</p>
+            </div>
+        </div>
+
+        <button class="btn-next" onclick="nextScreen(3)">➜</button>
+    </div>
+
+    <div class="screen hidden" id="screen4">
+        <h2 class="title">Merry Christmas<br>to my Cutiepie</h2>
+        <div class="santa-container" onclick="revealMessage()">
+            <div class="santa">🎅</div>
+            <p class="tap-hint">Tap to read</p>
+        </div>
+
+        <div class="message-box hidden" id="final-message">
+            <p>You are not just a part of my life, you are the reason behind so many smiles.</p>
+            <p><strong>I love you! ❤️</strong></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

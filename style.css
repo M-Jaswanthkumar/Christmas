@@ -1,0 +1,241 @@
+/* General Setup */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Great Vibes', cursive;
+    background: linear-gradient(to bottom, #e0f7fa, #ffffff);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Screen Logic */
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease;
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+}
+
+/* SCREEN 1: Gift Box */
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #d32f2f;
+    margin-bottom: 20px;
+}
+
+.gift-box-container {
+    cursor: pointer;
+    position: relative;
+}
+
+.gift-box {
+    font-size: 5rem;
+    animation: bounce 2s infinite;
+}
+
+.speech-bubble {
+    background: #ff5252;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 0.9rem;
+    animation: float 2s infinite ease-in-out;
+}
+
+/* SCREEN 2: Snowman */
+.snowman {
+    font-size: 6rem;
+    margin-bottom: 10px;
+}
+
+.btn {
+    background: #d32f2f;
+    color: white;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* SCREEN 3: Gallery */
+.subtitle {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: #333;
+}
+
+.small-text {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 350px;
+}
+
+/* Center the last 2 items in the grid */
+.gallery .photo-card:nth-last-child(-n+2) {
+    grid-column: span 1.5; /* This effectively centers them in a 3-col grid if manipulated, or use flex for the last row */
+}
+/* Simpler grid adjustment for 5 items */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Update the .photo-card style to allow positioning */
+.photo-card {
+    background: white;
+    padding: 5px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    width: 90px;
+    margin: 5px;
+    transform: rotate(-3deg);
+    transition: transform 0.3s;
+    
+    /* NEW: Essential for the cover to sit on top */
+    position: relative; 
+    overflow: hidden; 
+}
+
+/* Define the Cover Layer */
+.cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffcdd2; /* Cute pink color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: #d32f2f;
+    z-index: 10; /* Ensures it sits ON TOP of the image */
+    transition: opacity 0.4s ease; /* Smooth fade effect */
+}
+
+/* The Magic: Hide cover on Hover */
+.photo-card:hover .cover {
+    opacity: 0; /* Makes the cover invisible */
+}
+
+/* Keep the card straight when hovering */
+.photo-card:hover {
+    transform: scale(1.1) rotate(0deg);
+    z-index: 20;
+}
+
+.photo-card img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+.photo-card p {
+    font-size: 0.8rem;
+    margin-top: 5px;
+    font-weight: bold;
+    color: #d32f2f;
+}
+
+.heart-box {
+    font-size: 2.5rem;
+    padding: 10px;
+}
+
+.btn-next {
+    margin-top: 20px;
+    background: transparent;
+    border: 2px solid #d32f2f;
+    color: #d32f2f;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* SCREEN 4: Message */
+.santa-container {
+    cursor: pointer;
+}
+.santa {
+    font-size: 5rem;
+    animation: bounce 3s infinite;
+}
+.message-box {
+    background: #fff;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    max-width: 300px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #444;
+    border: 2px dashed #d32f2f;
+}
+
+/* Animations */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Falling Snow */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: #add8e6;
+    font-size: 1em;
+    user-select: none;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
